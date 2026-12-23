@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "test_case": {
+    "number": 1,
+    "name": "LOGIN:[LOGIN.username:126]",
+    "observed_at_utc": "2026-12-23T11:39:23.235674+00:00"
+  },
+  "timestamp_utc": "2026-12-23T11:39:27.466143+00:00",
+  "defect_type": "CRASH",
+  "sent_data": {
+    "encoding": "base64",
+    "data": "TE9HSU58Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0N8MTIzNAo=",
+    "hex": "4c4f47494e7c43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343437c313233340a",
+    "length_bytes": 77
+  },
+  "received_data": {
+    "encoding": "base64",
+    "data": "",
+    "hex": "",
+    "length_bytes": 0
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "description": "La mutation complète a été envoyée alors que le processus était RUNNING; SSH l'a ensuite trouvé STOPPED et les deux sondes confirment la même indisponibilité TCP.",
+  "attribution": {
+    "status": "exact",
+    "reason": "Le callback correspond au payload transmis pour ce cas.",
+    "candidate_test_case": null,
+    "candidate_sent_data": null,
+    "candidate_received_data": null
+  },
+  "verification": {
+    "receive_duration_seconds": 0.002662,
+    "send_complete": true,
+    "sent_data_length_bytes": 77,
+    "process_status_before": "RUNNING",
+    "process_check_before": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_before_reason": "pgrep a trouvé le processus serveur.",
+    "process_check_before_output": "4259 python3 server.py",
+    "process_status": "STOPPED",
+    "process_check": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_reason": "SSH a réussi et pgrep n'a trouvé aucun processus correspondant.",
+    "process_check_output": "",
+    "tcp_probes": [
+      {
+        "status": "connect_timeout",
+        "tcp_connected": false,
+        "elapsed_seconds": 2.010321,
+        "error": "timed out"
+      },
+      {
+        "status": "connect_timeout",
+        "tcp_connected": false,
+        "elapsed_seconds": 2.00058,
+        "error": "timed out"
+      }
+    ]
+  },
+  "status": "confirmé"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "test_case": {
+    "number": 1,
+    "name": "LOGIN:[LOGIN.username:722]",
+    "observed_at_utc": "2026-12-23T12:00:06.987174+00:00"
+  },
+  "timestamp_utc": "2026-12-23T12:00:07.251087+00:00",
+  "defect_type": "TIMEOUT",
+  "sent_data": {
+    "encoding": "base64",
+    "data": "TE9HSU58YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYXwxMjM0Cg==",
+    "hex": "4c4f47494e7c616161616161616161616161616161616161616161616161616161617c313233340a",
+    "length_bytes": 40
+  },
+  "received_data": {
+    "encoding": "base64",
+    "data": "",
+    "hex": "",
+    "length_bytes": 0
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "description": "La mutation a dépassé le délai de réception, alors que les deux sondes LOGIN ont répondu normalement.",
+  "attribution": {
+    "status": "exact",
+    "reason": "Le callback correspond au payload transmis pour ce cas.",
+    "candidate_test_case": null,
+    "candidate_sent_data": null,
+    "candidate_received_data": null
+  },
+  "verification": {
+    "receive_duration_seconds": 5.003118,
+    "send_complete": true,
+    "sent_data_length_bytes": 40,
+    "process_status_before": "RUNNING",
+    "process_check_before": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_before_reason": "pgrep a trouvé le processus serveur.",
+    "process_check_before_output": "4494 python3 server.py",
+    "process_status": "RUNNING",
+    "process_check": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_reason": "pgrep a trouvé le processus serveur.",
+    "process_check_output": "4494 python3 server.py",
+    "tcp_probes": [
+      {
+        "status": "responsive",
+        "tcp_connected": true,
+        "elapsed_seconds": 0.01729,
+        "response": {
+          "encoding": "base64",
+          "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+          "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+          "length_bytes": 18
+        }
+      },
+      {
+        "status": "responsive",
+        "tcp_connected": true,
+        "elapsed_seconds": 0.002739,
+        "response": {
+          "encoding": "base64",
+          "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+          "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+          "length_bytes": 18
+        }
+      }
+    ]
+  },
+  "status": "observé"
+}

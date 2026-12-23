@@ -1,56 +1,113 @@
-Résumé de l’intégration frontend NetFuzz AI
-==========================================
+    Résumé de l’intégration frontend NetFuzz AI
+    ==========================================
 
-1. Objectif de l’intégration
-----------------------------
-Ajout d’une interface frontend autonome de démonstration pour NetFuzz AI. Le HTML de référence mentionné dans la demande n’était pas présent dans le projet; le thème et l’organisation ont donc été réalisés à partir de la description fournie. Une reproduction pixel par pixel de cette référence n’a pas pu être vérifiée.
+    1. Objectif de l’intégration
+    ----------------------------
+    Ajout d’une interface frontend autonome de démonstration pour NetFuzz AI. Le HTML de référence mentionné dans la demande n’était pas présent dans le projet; le thème et l’organisation ont donc été réalisés à partir de la description fournie. Une reproduction pixel par pixel de cette référence n’a pas pu être vérifiée.
 
-2. Fichiers et dossiers créés
-----------------------------
-- frontend/index.html : structure de l’application et contenu des huit vues.
-- frontend/css/style.css : thème sombre, composants, graphiques et mise en page responsive.
-- frontend/js/app.js : navigation et interactions purement locales.
+    2. Fichiers et dossiers créés
+    ----------------------------
+    - frontend/index.html : structure de l’application et contenu des huit vues.
+    - frontend/css/style.css : thème sombre, composants, graphiques et mise en page responsive.
+    - frontend/js/app.js : navigation et interactions purement locales.
 
-3. Description des huit pages intégrées
----------------------------------------
-- Overview : indicateurs, activité, cible exemple et campagnes récentes.
-- New Campaign : formulaire de configuration et aperçu local avant confirmation.
-- Live Monitoring : progression, événements et cas de test fictifs.
-- AI Bandit : paramètres et statistiques illustratifs de l’algorithme.
-- Vulnerabilities : liste d’exemples avec filtres et détails.
-- Analytics & Comparison : visualisations et comparaison fictive entre stratégies.
-- Campaign History : résumé, historique d’exemple et filtres d’état.
-- Settings : préférences d’affichage locales et état de connexion.
+    3. Description des huit pages intégrées
+    ---------------------------------------
+    - Overview : indicateurs, activité, cible exemple et campagnes récentes.
+    - New Campaign : formulaire de configuration et aperçu local avant confirmation.
+    - Live Monitoring : progression, événements et cas de test fictifs.
+    - AI Bandit : paramètres et statistiques illustratifs de l’algorithme.
+    - Vulnerabilities : liste d’exemples avec filtres et détails.
+    - Analytics & Comparison : visualisations et comparaison fictive entre stratégies.
+    - Campaign History : résumé, historique d’exemple et filtres d’état.
+    - Settings : préférences d’affichage locales et état de connexion.
 
-Toutes les statistiques, campagnes, événements, cibles et vulnérabilités affichés sont des données de démonstration, pas des résultats mesurés ou vérifiés.
+    Toutes les statistiques, campagnes, événements, cibles et vulnérabilités affichés sont des données de démonstration, pas des résultats mesurés ou vérifiés.
 
-4. Technologies utilisées
--------------------------
-HTML, CSS et JavaScript natifs. Aucun package frontend ou dépendance du projet n’a été ajouté. Les préférences d’affichage sélectionnées peuvent être conservées dans le stockage local du navigateur. Les polices système sont utilisées; la page ne charge aucune ressource externe.
+    4. Technologies utilisées
+    -------------------------
+    HTML, CSS et JavaScript natifs. Aucun package frontend ou dépendance du projet n’a été ajouté. Les préférences d’affichage sélectionnées peuvent être conservées dans le stockage local du navigateur. Les polices système sont utilisées; la page ne charge aucune ressource externe.
 
-5. Fonctionnalités frontend disponibles
----------------------------------------
-- Navigation entre les huit pages, sidebar rétractable sur ordinateur et menu latéral sur petit écran.
-- Recherche dans les lignes du tableau courant, filtres de sévérité et d’état, et aperçu de configuration de campagne.
-- Modales, notifications visuelles, paramètres d’affichage sauvegardés localement et graphiques statiques.
-- Affichage explicite du mode démo et de l’absence de connexion backend/cible.
+    5. Fonctionnalités frontend disponibles
+    ---------------------------------------
+    - Navigation entre les huit pages, sidebar rétractable sur ordinateur et menu latéral sur petit écran.
+    - Recherche dans les lignes du tableau courant, filtres de sévérité et d’état, et aperçu de configuration de campagne.
+    - Modales, notifications visuelles, paramètres d’affichage sauvegardés localement et graphiques statiques.
+    - Affichage explicite du mode démo et de l’absence de connexion backend/cible.
 
-6. Fonctionnalités volontairement non implémentées
---------------------------------------------------
-Aucun backend, API REST, WebSocket, connexion réseau à une cible, exécution de Boofuzz, moteur de fuzzing, algorithme IA/Multi-Armed Bandit, détection réelle de crash/timeout ni génération réelle de rapport. La validation du formulaire et ses interactions ne lancent ni n’enregistrent une campagne.
+    6. Fonctionnalités volontairement non implémentées
+    --------------------------------------------------
+    Aucun backend, API REST, WebSocket, connexion réseau à une cible, exécution de Boofuzz, moteur de fuzzing, algorithme IA/Multi-Armed Bandit, détection réelle de crash/timeout ni génération réelle de rapport. La validation du formulaire et ses interactions ne lancent ni n’enregistrent une campagne.
 
-7. Fichiers existants laissés inchangés
----------------------------------------
-Les sources Python, dont fuzzer/boofuzz_engine.py, les dépendances de requirements.txt, les bases boofuzz-results et le contenu des autres dossiers préexistants n’ont pas été modifiés. Le fichier resumer.txt préexistait, vide; son contenu a été renseigné pour ce résumé.
+    7. Fichiers existants laissés inchangés
+    ---------------------------------------
+    Les sources Python, dont fuzzer/boofuzz_engine.py, les dépendances de requirements.txt, les bases boofuzz-results et le contenu des autres dossiers préexistants n’ont pas été modifiés. Le fichier resumer.txt préexistait, vide; son contenu a été renseigné pour ce résumé.
 
-8. Procédure pour lancer et afficher l’interface
-------------------------------------------------
-Ouvrir frontend/index.html directement dans un navigateur moderne. Aucun serveur ni installation de dépendances n’est nécessaire. Certaines fonctions de stockage local peuvent dépendre des règles du navigateur pour les fichiers locaux.
+    8. Procédure pour lancer et afficher l’interface
+    ------------------------------------------------
+    Ouvrir frontend/index.html directement dans un navigateur moderne. Aucun serveur ni installation de dépendances n’est nécessaire. Certaines fonctions de stockage local peuvent dépendre des règles du navigateur pour les fichiers locaux.
 
-9. État des tests et vérifications réalisés
--------------------------------------------
-`node --check frontend/js/app.js` a réussi. Le navigateur intégré a affiché les huit vues; navigation, formulaire et aperçu modal, filtres de vulnérabilités/historique, recherche, menu mobile, sidebar rétractable et sauvegarde/réinitialisation locale des préférences ont été exercés. Aucun lien de page invalide, aucune erreur console/pageerror et aucune requête HTTP(S) n’ont été observés pendant les vérifications. Aucune campagne réseau n’a été lancée; ces contrôles ne valident pas le moteur ni la cible.
+    9. État des tests et vérifications réalisés
+    -------------------------------------------
+    `node --check frontend/js/app.js` a réussi. Le navigateur intégré a affiché les huit vues; navigation, formulaire et aperçu modal, filtres de vulnérabilités/historique, recherche, menu mobile, sidebar rétractable et sauvegarde/réinitialisation locale des préférences ont été exercés. Aucun lien de page invalide, aucune erreur console/pageerror et aucune requête HTTP(S) n’ont été observés pendant les vérifications. Aucune campagne réseau n’a été lancée; ces contrôles ne valident pas le moteur ni la cible.
 
-10. Étapes futures nécessaires pour connecter le frontend au backend
---------------------------------------------------------------------
-Définir et documenter les contrats d’API, ajouter une couche d’accès contrôlée, décider du transport des états en direct, relier les formulaires aux validations backend, intégrer les données réelles et traiter authentification, erreurs, sécurité et tests d’intégration. Ces étapes n’ont pas été effectuées.
+    10. Étapes futures nécessaires pour connecter le frontend au backend
+    --------------------------------------------------------------------
+    Définir et documenter les contrats d’API, ajouter une couche d’accès contrôlée, décider du transport des états en direct, relier les formulaires aux validations backend, intégrer les données réelles et traiter authentification, erreurs, sécurité et tests d’intégration. Ces étapes n’ont pas été effectuées.
+
+O3 – Détection et enregistrement automatique des défauts
+========================================================
+
+1. Objectif
+-----------
+Détecter après les cas de test Boofuzz les absences de réponse, les blocages probables et les pertes persistantes d’accès au service, sans modifier le protocole LOGIN ni le générateur de mutations.
+
+2. Fichiers modifiés
+--------------------
+- fuzzer/boofuzz_engine.py : la connexion instrumentée et le callback O3 sont ajoutés à la session existante.
+- fuzzer/o3_detection.py : mesure de réception, probes LOGIN de contrôle et enregistrement JSON.
+- tests/test_o3_detection.py : tests unitaires contrôlés, sans connexion à la VM.
+- resumer.txt : ajout de la présente section; le résumé antérieur est conservé.
+
+3. Fonctions ajoutées et modifiées
+----------------------------------
+- ObservedTCPSocketConnection : conserve le suivi des envois et la durée de recv().
+- probe_valid_login : ouvre une connexion distincte et envoie une requête LOGIN valide de contrôle.
+- O3Detector.detect_defect : callback post-test Boofuzz.
+- O3Detector._run_control_probes, _check_previous_case_after_reconnect_failure et _record_suspected_crash : vérifications complémentaires.
+- O3Detector._record_anomaly : sérialise et enregistre chaque anomalie dans un nouveau fichier JSON.
+- create_session dans fuzzer/boofuzz_engine.py : configure un timeout de réception de 5 secondes, active la réception après chaque requête et enregistre le callback O3.
+
+4. Détection CRASH
+------------------
+Deux refus de connexion consécutifs lors des probes déclenchent un signalement CRASH avec le statut « suspecté ». Un échec de connexion après un cas précédent peut être attribué à ce cas; une erreur réseau/timeout de connexion seule n’est pas classée comme crash.
+
+Aucun contrôle SSH, systemd ou PID distant n’est configuré. Un port refusant les connexions ne prouve pas l’arrêt du processus : aucun CRASH n’est donc marqué « confirmé » dans cette configuration. Le processus doit être contrôlé séparément sur RHEL pour confirmer un crash réel.
+
+5. Détection TIMEOUT
+--------------------
+Le délai Boofuzz recv_timeout est configuré à 5 secondes. Boofuzz 0.4.2 transformant socket.timeout en b"", ObservedTCPSocketConnection mesure la durée de recv() et distingue une réception vide proche du délai d’une fermeture rapide. L’absence de réponse au terme du délai est enregistrée comme TIMEOUT confirmé, avec le numéro du cas et les octets envoyés/reçus.
+
+6. Détection HANG
+-----------------
+Après une réception vide, deux requêtes LOGIN valides de contrôle sont envoyées sur de nouvelles connexions. Si TCP accepte les deux et que les deux expirent sans réponse, un HANG est enregistré comme « suspecté ». Un seul timeout de mutation ne suffit pas. Sans mesure du processus distant, le blocage ne peut pas être confirmé.
+
+7. Enregistrement JSON
+----------------------
+Chaque anomalie est écrite dans crashes/ avec un nom horodaté et un identifiant unique; l’ouverture exclusive empêche d’écraser un rapport existant. Les rapports contiennent notamment le cas Boofuzz, sa date d’observation, le type et le statut, les données envoyées/reçues encodées en Base64 et en hexadécimal, la cible IP/port, la description, la durée de réception, les résultats des probes et l’état du contrôle de processus (« unknown »).
+
+8. Tests et résultats réellement obtenus
+----------------------------------------
+- 8 tests unitaires locaux ont réussi; ils simulent les réponses réseau et vérifient les classifications, les rapports, la distinction timeout/refus/erreur réseau et l’attribution du crash suspect au cas précédent.
+- Imports du moteur réussis en mode package et en mode exécution directe.
+- Une probe LOGIN vers 192.168.238.10:9000 a été tentée avec un délai de connexion de 2 secondes. Résultat : connect_timeout en environ 2,006 secondes; la connexion n’a pas été établie et aucun message LOGIN n’a été envoyé. Ce résultat ne permet pas de conclure que le processus RHEL est arrêté.
+- Aucun test réel de réponse normale, timeout applicatif, crash ou hang n’a été achevé sur le serveur RHEL. Les tests unitaires ne remplacent pas ces essais d’intégration.
+
+Commandes utilisées / lancement :
+- Tests : .\venv\Scripts\python.exe -m unittest discover -s tests -v
+- Campagne Boofuzz avec O3 : .\venv\Scripts\python.exe .\fuzzer\boofuzz_engine.py
+- Le lancement d’une campagne émet des mutations vers la cible; ne l’utiliser que sur le serveur de laboratoire autorisé.
+
+9. Limites restantes
+--------------------
+La VM RHEL est actuellement injoignable depuis l’environnement de test utilisé et aucun moyen distant de consulter l’état du processus `python server.py` n’est configuré ou vérifié. CRASH et HANG restent donc des soupçons basés sur TCP et ne sont pas confirmables; les essais contrôlés sur RHEL restent à effectuer. Aucun élément de la VM n’a été modifié. Le frontend, l’IA/Multi-Armed Bandit et O4 n’ont pas été modifiés ou implémentés.

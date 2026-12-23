@@ -2,12 +2,16 @@
 from boofuzz import (
     Session,
     Target,
-    TCPSocketConnection,
     s_initialize,
     s_static,
     s_string,
     s_get,
 )
+
+if __package__:
+    from .o3_detection import ObservedTCPSocketConnection, O3Detector
+else:
+    from o3_detection import ObservedTCPSocketConnection, O3Detector
 
 # Configuration du serveur cible
 TARGET_IP = "192.168.238.10"
@@ -45,21 +49,28 @@ def define_protocol():
 # Configuration de Boofuzz
 def create_session():
 
+    connection = ObservedTCPSocketConnection(
+        TARGET_IP,
+        TARGET_PORT,
+        send_timeout=5.0,
+        recv_timeout=5.0,
+    )
     target = Target(
-        connection=TCPSocketConnection(
-            TARGET_IP,
-            TARGET_PORT
-        )
+        connection=connection
     )
 
     session = Session(
         target=target,
-        sleep_time=0.2
+        sleep_time=0.2,
+        receive_data_after_each_request=True,
+        receive_data_after_fuzz=True,
     )
 
     request = define_protocol()
 
     session.connect(request)
+    detector = O3Detector(connection, TARGET_IP, TARGET_PORT)
+    session.register_post_test_case_callback(detector.detect_defect)
 
     return session
 

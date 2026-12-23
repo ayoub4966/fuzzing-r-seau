@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "test_case": {
+    "number": 1,
+    "name": "LOGIN:[LOGIN.password:126]",
+    "observed_at_utc": "2026-12-23T11:37:05.018076+00:00"
+  },
+  "timestamp_utc": "2026-12-23T11:37:15.331476+00:00",
+  "defect_type": "HANG",
+  "sent_data": {
+    "encoding": "base64",
+    "data": "TE9HSU58YXlvdWJ8Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0MK",
+    "hex": "4c4f47494e7c61796f75627c43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343430a",
+    "length_bytes": 78
+  },
+  "received_data": {
+    "encoding": "base64",
+    "data": "",
+    "hex": "",
+    "length_bytes": 0
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "description": "La mutation et les deux sondes LOGIN valides ont dépassé leur délai de réponse après connexion TCP.",
+  "attribution": {
+    "status": "exact",
+    "reason": "Le callback correspond au payload transmis pour ce cas.",
+    "candidate_test_case": null,
+    "candidate_sent_data": null,
+    "candidate_received_data": null
+  },
+  "verification": {
+    "receive_duration_seconds": 5.014315,
+    "send_complete": true,
+    "sent_data_length_bytes": 78,
+    "process_status_before": "RUNNING",
+    "process_check_before": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_before_reason": "pgrep a trouvé le processus serveur.",
+    "process_check_before_output": "4086 python3 server.py",
+    "process_status": "RUNNING",
+    "process_check": "ssh -i <configured private key> -o BatchMode=yes -o ConnectTimeout=3 ayoubtaieb@192.168.238.10 \"pgrep -af '^python3 server.py$'\"",
+    "process_check_reason": "pgrep a trouvé le processus serveur.",
+    "process_check_output": "4086 python3 server.py",
+    "tcp_probes": [
+      {
+        "status": "response_timeout",
+        "tcp_connected": true,
+        "elapsed_seconds": 5.02676,
+        "error": "timed out"
+      },
+      {
+        "status": "response_timeout",
+        "tcp_connected": true,
+        "elapsed_seconds": 5.020966,
+        "error": "timed out"
+      }
+    ]
+  },
+  "status": "suspecté"
+}
