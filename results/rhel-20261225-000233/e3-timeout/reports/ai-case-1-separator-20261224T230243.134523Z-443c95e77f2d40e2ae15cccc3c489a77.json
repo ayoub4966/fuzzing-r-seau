@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "mode": "ai",
+  "case_id": "8d2345d0ef5747dbb8d1e07c4b2ad7d5",
+  "test_case_number": 1,
+  "strategy": "separator",
+  "generated_at_utc": "2026-12-24T23:02:43.122584+00:00",
+  "observed_at_utc": "2026-12-24T23:02:43.134523+00:00",
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU5heW91YnwxMjM0Cg==",
+    "hex": "4c4f47494e61796f75627c313233340a",
+    "length_bytes": 16
+  },
+  "execution": {
+    "status": "response",
+    "connected": true,
+    "duration_seconds": 0.011844,
+    "bytes_sent": 16,
+    "response": {
+      "encoding": "base64",
+      "data": "RVJST1J8SU5WQUxJRF9GT1JNQVQK",
+      "hex": "4552524f527c494e56414c49445f464f524d41540a",
+      "length_bytes": 21
+    },
+    "error": null
+  },
+  "detection": {
+    "anomaly_type": "NONE",
+    "status": "normal",
+    "description": "Le serveur a répondu à la mutation.",
+    "attributable": false,
+    "signature": null,
+    "fingerprint": null,
+    "is_new": null,
+    "novelty": null,
+    "control_probes": []
+  },
+  "reward": 0.0,
+  "reward_applied": true,
+  "reproduction": {
+    "possible": false,
+    "reason": "Aucun défaut à reproduire."
+  }
+}

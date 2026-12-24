@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "mode": "ai-replay",
+  "replayed_at_utc": "2026-12-24T23:03:52.888030+00:00",
+  "source_report": {
+    "name": "ai-case-6-length-20261224T230322.282371Z-99deb27a4ced41a2a2214ad2715c115a.json",
+    "sha256": "1b57a897fd02b298780c531d939d1a1620bc929d24177967e29e450ab5486e6c",
+    "case_id": "29250ac893714f6dafc0fda677ee1f12"
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhfDEyMzQK",
+    "hex": "4c4f47494e7c6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161617c313233340a",
+    "length_bytes": 111
+  },
+  "fingerprint": "CRASH:9de60d550f46adcd543eb6c75340a8f625260c13fef177a6d717fa0d9a78ed9d",
+  "expected_anomaly_type": "CRASH",
+  "reproduction": {
+    "status": "repeated",
+    "requested_attempts": 3,
+    "executed_attempts": 3,
+    "reproduced": 3,
+    "not_reproduced": 0,
+    "inconclusive": 0,
+    "stop_reason": "completed",
+    "error": null
+  },
+  "attempts": [
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "connection_closed",
+        "connected": true,
+        "duration_seconds": 0.015902,
+        "bytes_sent": 111,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": null
+      },
+      "detection": {
+        "anomaly_type": "CRASH",
+        "status": "suspected",
+        "description": "La connexion de la mutation n'a donné aucune réponse, puis les deux sondes reçoivent connection_refused; l'arrêt du processus n'est pas vérifié.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.041359,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          },
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.060094,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "connection_closed",
+        "connected": true,
+        "duration_seconds": 0.003109,
+        "bytes_sent": 111,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": null
+      },
+      "detection": {
+        "anomaly_type": "CRASH",
+        "status": "suspected",
+        "description": "La connexion de la mutation n'a donné aucune réponse, puis les deux sondes reçoivent connection_refused; l'arrêt du processus n'est pas vérifié.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.046975,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          },
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.037601,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "connection_closed",
+        "connected": true,
+        "duration_seconds": 0.00423,
+        "bytes_sent": 111,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": null
+      },
+      "detection": {
+        "anomaly_type": "CRASH",
+        "status": "suspected",
+        "description": "La connexion de la mutation n'a donné aucune réponse, puis les deux sondes reçoivent connection_refused; l'arrêt du processus n'est pas vérifié.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.058255,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          },
+          {
+            "status": "connection_refused",
+            "connected": false,
+            "duration_seconds": 2.067171,
+            "bytes_sent": 0,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+          }
+        ]
+      }
+    }
+  ]
+}

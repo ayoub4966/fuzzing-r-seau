@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "mode": "ai",
+  "selection": {
+    "mode": "epsilon_greedy",
+    "epsilon": 0.1,
+    "is_boofuzz_baseline": false,
+    "note": "Avec epsilon=1, le moteur IA tire ses propres stratégies au hasard : cela mesure l'apport de l'apprentissage et ne remplace pas la référence Boofuzz, dont les mutations, l'ordre et la détection diffèrent."
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "started_at_utc": "2026-12-24T23:02:43.111636+00:00",
+  "elapsed_seconds": 5.097739,
+  "stop_reason": "completed",
+  "requested_cases": 6,
+  "executed_cases": 6,
+  "distinct_messages": 6,
+  "outcomes": {
+    "NONE": 5,
+    "TIMEOUT": 1
+  },
+  "defects": {
+    "total": 1,
+    "by_type": {
+      "CRASH": 0,
+      "HANG": 0,
+      "TIMEOUT": 1
+    },
+    "confirmed": {
+      "total": 1,
+      "by_type": {
+        "CRASH": 0,
+        "HANG": 0,
+        "TIMEOUT": 1
+      }
+    },
+    "suspected": {
+      "total": 0,
+      "by_type": {
+        "CRASH": 0,
+        "HANG": 0,
+        "TIMEOUT": 0
+      }
+    },
+    "by_novelty": {
+      "new": 1,
+      "similar": 0,
+      "exact_duplicate": 0
+    },
+    "distinct_exact_cases": 1,
+    "distinct_signatures": 1,
+    "new_signatures": 1
+  },
+  "history_at_start": {
+    "known_exact_cases": 0,
+    "known_signatures": 0
+  },
+  "timeline": [
+    {
+      "elapsed_seconds": 5.097714,
+      "test_case_number": 6,
+      "strategy": "length",
+      "anomaly_type": "TIMEOUT",
+      "status": "confirmed",
+      "signature": "TIMEOUT:username=longer[32-63]",
+      "fingerprint": "TIMEOUT:93e12d4cd5d4d0452d4f15fdc232dcdcd5521e512555e6d773254d87cdfa39cb",
+      "is_new": true,
+      "novelty": "new",
+      "report": "ai-case-6-length-20261224T230248.205747Z-e471088298aa442bb0d920d8668ae657.json"
+    }
+  ],
+  "conditions": {
+    "epsilon": 0.1,
+    "max_field_length": 100,
+    "seed": 32,
+    "connect_timeout": 4.0,
+    "send_timeout": 5.0,
+    "receive_timeout": 5.0,
+    "reward_evaluator": {
+      "new_confirmed": 1.0,
+      "known_confirmed": 0.5,
+      "new_suspected": 1.0,
+      "known_suspected": 0.5,
+      "no_defect": 0.0
+    },
+    "cases_before_campaign": 0
+  }
+}

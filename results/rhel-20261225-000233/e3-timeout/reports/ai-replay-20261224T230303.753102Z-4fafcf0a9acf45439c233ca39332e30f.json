@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "mode": "ai-replay",
+  "replayed_at_utc": "2026-12-24T23:03:03.753102+00:00",
+  "source_report": {
+    "name": "ai-case-6-length-20261224T230248.205747Z-e471088298aa442bb0d920d8668ae657.json",
+    "sha256": "36edba97e924352e20e30ff40fe15b39541d638150fa1e948c30172160c55b0a",
+    "case_id": "94530573f871483b960394385e348b5e"
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWF8MTIzNAo=",
+    "hex": "4c4f47494e7c61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161617c313233340a",
+    "length_bytes": 62
+  },
+  "fingerprint": "TIMEOUT:93e12d4cd5d4d0452d4f15fdc232dcdcd5521e512555e6d773254d87cdfa39cb",
+  "expected_anomaly_type": "TIMEOUT",
+  "reproduction": {
+    "status": "repeated",
+    "requested_attempts": 3,
+    "executed_attempts": 3,
+    "reproduced": 3,
+    "not_reproduced": 0,
+    "inconclusive": 0,
+    "stop_reason": "completed",
+    "error": null
+  },
+  "attempts": [
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.001596,
+        "bytes_sent": 62,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "TIMEOUT",
+        "status": "confirmed",
+        "description": "La mutation a expiré; les deux sondes LOGIN ont reçu une réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.015985,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          },
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.017697,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.00805,
+        "bytes_sent": 62,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "TIMEOUT",
+        "status": "confirmed",
+        "description": "La mutation a expiré; les deux sondes LOGIN ont reçu une réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.017551,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          },
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.00145,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.01138,
+        "bytes_sent": 62,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "TIMEOUT",
+        "status": "confirmed",
+        "description": "La mutation a expiré; les deux sondes LOGIN ont reçu une réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.01628,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          },
+          {
+            "status": "response",
+            "connected": true,
+            "duration_seconds": 0.000988,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+              "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+              "length_bytes": 18
+            },
+            "error": null
+          }
+        ]
+      }
+    }
+  ]
+}

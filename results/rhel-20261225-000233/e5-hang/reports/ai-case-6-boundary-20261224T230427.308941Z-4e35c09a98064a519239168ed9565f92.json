@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "mode": "ai",
+  "case_id": "8da87957a8434410b4b54e7381dca252",
+  "test_case_number": 6,
+  "strategy": "boundary",
+  "generated_at_utc": "2026-12-24T23:04:12.263482+00:00",
+  "observed_at_utc": "2026-12-24T23:04:27.308941+00:00",
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YXlvdWJ8YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYgo=",
+    "hex": "4c4f47494e7c61796f75627c626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262620a",
+    "length_bytes": 113
+  },
+  "execution": {
+    "status": "response_timeout",
+    "connected": true,
+    "duration_seconds": 5.000933,
+    "bytes_sent": 113,
+    "response": {
+      "encoding": "base64",
+      "data": "",
+      "hex": "",
+      "length_bytes": 0
+    },
+    "error": "timed out"
+  },
+  "detection": {
+    "anomaly_type": "HANG",
+    "status": "suspected",
+    "description": "La mutation et les deux sondes valides se sont connectées mais n'ont pas reçu de réponse.",
+    "attributable": true,
+    "signature": "HANG:password=longer[64-127]",
+    "fingerprint": "HANG:1186f290de32afee8aebeaa1410a967c0ddbbe0e13d2f435636c8db8e172e267",
+    "is_new": true,
+    "novelty": "new",
+    "control_probes": [
+      {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.024078,
+        "bytes_sent": 17,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.018169,
+        "bytes_sent": 17,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      }
+    ]
+  },
+  "reward": 1.0,
+  "reward_applied": true,
+  "reproduction": {
+    "possible": true,
+    "verified": false,
+    "status": "not_verified",
+    "steps": [
+      "Démarrer le serveur cible sur 192.168.238.10:9000.",
+      "Vérifier qu'il répond à la requête valide LOGIN|ayoub|1234.",
+      "Envoyer une seule fois les octets exacts de payload.data (Base64).",
+      "Attendre 5.0 s au plus, puis envoyer deux requêtes LOGIN valides.",
+      "Comparer le résultat au type attendu : HANG."
+    ],
+    "command": "python -m ai.experiment --replay <dossier>/ai-case-6-boundary-20261224T230427.308941Z-4e35c09a98064a519239168ed9565f92.json"
+  }
+}

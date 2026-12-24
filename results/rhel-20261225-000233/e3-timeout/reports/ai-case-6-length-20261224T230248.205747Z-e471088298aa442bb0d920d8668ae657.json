@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "mode": "ai",
+  "case_id": "94530573f871483b960394385e348b5e",
+  "test_case_number": 6,
+  "strategy": "length",
+  "generated_at_utc": "2026-12-24T23:02:43.185919+00:00",
+  "observed_at_utc": "2026-12-24T23:02:48.205747+00:00",
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWF8MTIzNAo=",
+    "hex": "4c4f47494e7c61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161617c313233340a",
+    "length_bytes": 62
+  },
+  "execution": {
+    "status": "response_timeout",
+    "connected": true,
+    "duration_seconds": 5.002748,
+    "bytes_sent": 62,
+    "response": {
+      "encoding": "base64",
+      "data": "",
+      "hex": "",
+      "length_bytes": 0
+    },
+    "error": "timed out"
+  },
+  "detection": {
+    "anomaly_type": "TIMEOUT",
+    "status": "confirmed",
+    "description": "La mutation a expiré; les deux sondes LOGIN ont reçu une réponse.",
+    "attributable": true,
+    "signature": "TIMEOUT:username=longer[32-63]",
+    "fingerprint": "TIMEOUT:93e12d4cd5d4d0452d4f15fdc232dcdcd5521e512555e6d773254d87cdfa39cb",
+    "is_new": true,
+    "novelty": "new",
+    "control_probes": [
+      {
+        "status": "response",
+        "connected": true,
+        "duration_seconds": 0.0032,
+        "bytes_sent": 17,
+        "response": {
+          "encoding": "base64",
+          "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+          "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+          "length_bytes": 18
+        },
+        "error": null
+      },
+      {
+        "status": "response",
+        "connected": true,
+        "duration_seconds": 0.013464,
+        "bytes_sent": 17,
+        "response": {
+          "encoding": "base64",
+          "data": "T0t8TE9HSU5fUkVDRUlWRUQK",
+          "hex": "4f4b7c4c4f47494e5f52454345495645440a",
+          "length_bytes": 18
+        },
+        "error": null
+      }
+    ]
+  },
+  "reward": 1.0,
+  "reward_applied": true,
+  "reproduction": {
+    "possible": true,
+    "verified": false,
+    "status": "not_verified",
+    "steps": [
+      "Démarrer le serveur cible sur 192.168.238.10:9000.",
+      "Vérifier qu'il répond à la requête valide LOGIN|ayoub|1234.",
+      "Envoyer une seule fois les octets exacts de payload.data (Base64).",
+      "Attendre 5.0 s au plus, puis envoyer deux requêtes LOGIN valides.",
+      "Comparer le résultat au type attendu : TIMEOUT."
+    ],
+    "command": "python -m ai.experiment --replay <dossier>/ai-case-6-length-20261224T230248.205747Z-e471088298aa442bb0d920d8668ae657.json"
+  }
+}

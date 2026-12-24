@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "mode": "ai",
+  "case_id": "29250ac893714f6dafc0fda677ee1f12",
+  "test_case_number": 6,
+  "strategy": "length",
+  "generated_at_utc": "2026-12-24T23:03:18.210188+00:00",
+  "observed_at_utc": "2026-12-24T23:03:22.282371+00:00",
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhfDEyMzQK",
+    "hex": "4c4f47494e7c6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161617c313233340a",
+    "length_bytes": 111
+  },
+  "execution": {
+    "status": "connection_closed",
+    "connected": true,
+    "duration_seconds": 0.00633,
+    "bytes_sent": 111,
+    "response": {
+      "encoding": "base64",
+      "data": "",
+      "hex": "",
+      "length_bytes": 0
+    },
+    "error": null
+  },
+  "detection": {
+    "anomaly_type": "CRASH",
+    "status": "suspected",
+    "description": "La connexion de la mutation n'a donné aucune réponse, puis les deux sondes reçoivent connection_refused; l'arrêt du processus n'est pas vérifié.",
+    "attributable": true,
+    "signature": "CRASH:username=longer[64-127]",
+    "fingerprint": "CRASH:9de60d550f46adcd543eb6c75340a8f625260c13fef177a6d717fa0d9a78ed9d",
+    "is_new": true,
+    "novelty": "new",
+    "control_probes": [
+      {
+        "status": "connection_refused",
+        "connected": false,
+        "duration_seconds": 2.017221,
+        "bytes_sent": 0,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+      },
+      {
+        "status": "connection_refused",
+        "connected": false,
+        "duration_seconds": 2.048108,
+        "bytes_sent": 0,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "[WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"
+      }
+    ]
+  },
+  "reward": 1.0,
+  "reward_applied": true,
+  "reproduction": {
+    "possible": true,
+    "verified": false,
+    "status": "not_verified",
+    "steps": [
+      "Démarrer le serveur cible sur 192.168.238.10:9000.",
+      "Vérifier qu'il répond à la requête valide LOGIN|ayoub|1234.",
+      "Envoyer une seule fois les octets exacts de payload.data (Base64).",
+      "Attendre 5.0 s au plus, puis envoyer deux requêtes LOGIN valides.",
+      "Comparer le résultat au type attendu : CRASH."
+    ],
+    "command": "python -m ai.experiment --replay <dossier>/ai-case-6-length-20261224T230322.282371Z-99deb27a4ced41a2a2214ad2715c115a.json"
+  }
+}

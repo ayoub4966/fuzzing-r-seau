@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "epsilon": 0.1,
+  "arms": [
+    "length",
+    "boundary",
+    "character",
+    "separator",
+    "repetition",
+    "type_substitution"
+  ],
+  "statistics": {
+    "length": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    },
+    "boundary": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    },
+    "character": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    },
+    "separator": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    },
+    "repetition": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    },
+    "type_substitution": {
+      "selections": 1,
+      "reward_observations": 1,
+      "mean_reward": 0.0
+    }
+  },
+  "unreliable_attempts": {
+    "length": 0,
+    "boundary": 0,
+    "character": 0,
+    "separator": 0,
+    "repetition": 0,
+    "type_substitution": 0
+  }
+}

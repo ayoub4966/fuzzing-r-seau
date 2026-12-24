@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "mode": "ai-replay",
+  "replayed_at_utc": "2026-12-24T23:15:59.522219+00:00",
+  "source_report": {
+    "name": "ai-case-6-boundary-20261224T230427.308941Z-4e35c09a98064a519239168ed9565f92.json",
+    "sha256": "ec2ccc0345eb4b7e8b00f65df1cd4bb63bb60df801a82d896282eb374a10c342",
+    "case_id": "8da87957a8434410b4b54e7381dca252"
+  },
+  "target": {
+    "ip": "192.168.238.10",
+    "port": 9000
+  },
+  "timeouts_seconds": {
+    "connect": 4.0,
+    "send": 5.0,
+    "receive": 5.0
+  },
+  "payload": {
+    "encoding": "base64",
+    "data": "TE9HSU58YXlvdWJ8YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYgo=",
+    "hex": "4c4f47494e7c61796f75627c626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262620a",
+    "length_bytes": 113
+  },
+  "fingerprint": "HANG:1186f290de32afee8aebeaa1410a967c0ddbbe0e13d2f435636c8db8e172e267",
+  "expected_anomaly_type": "HANG",
+  "reproduction": {
+    "status": "repeated",
+    "requested_attempts": 3,
+    "executed_attempts": 3,
+    "reproduced": 3,
+    "not_reproduced": 0,
+    "inconclusive": 0,
+    "stop_reason": "completed",
+    "error": null
+  },
+  "attempts": [
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.034537,
+        "bytes_sent": 113,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "HANG",
+        "status": "suspected",
+        "description": "La mutation et les deux sondes valides se sont connectées mais n'ont pas reçu de réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.004893,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          },
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.023253,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.028091,
+        "bytes_sent": 113,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "HANG",
+        "status": "suspected",
+        "description": "La mutation et les deux sondes valides se sont connectées mais n'ont pas reçu de réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.028928,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          },
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.017951,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          }
+        ]
+      }
+    },
+    {
+      "outcome": "reproduced",
+      "execution": {
+        "status": "response_timeout",
+        "connected": true,
+        "duration_seconds": 5.014385,
+        "bytes_sent": 113,
+        "response": {
+          "encoding": "base64",
+          "data": "",
+          "hex": "",
+          "length_bytes": 0
+        },
+        "error": "timed out"
+      },
+      "detection": {
+        "anomaly_type": "HANG",
+        "status": "suspected",
+        "description": "La mutation et les deux sondes valides se sont connectées mais n'ont pas reçu de réponse.",
+        "attributable": true,
+        "control_probes": [
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.015554,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          },
+          {
+            "status": "response_timeout",
+            "connected": true,
+            "duration_seconds": 5.022869,
+            "bytes_sent": 17,
+            "response": {
+              "encoding": "base64",
+              "data": "",
+              "hex": "",
+              "length_bytes": 0
+            },
+            "error": "timed out"
+          }
+        ]
+      }
+    }
+  ]
+}
